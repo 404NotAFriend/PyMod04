@@ -22,15 +22,19 @@ def recover_text(filename: str) -> None:
 
         file_text.close()
         print(f"File '{filename}' closed.")
+        print()
 
         print("Transform data:")
+        print("---")
+        print()
 
         new_content = content.replace('\n', '#\n')
         if new_content and not new_content.endswith('#\n'):
             new_content += '#'
 
-        print(new_content)
-
+        print(new_content, end="")
+        print()
+        print("---")
         new_filename = input("Enter new file name (or empty): ")
 
         if new_filename == "":
@@ -50,7 +54,7 @@ def recover_text(filename: str) -> None:
 
 def main() -> None:
     if len(sys.argv) != 2:
-        print("Usage: ft_ancient_text.py <file>")
+        print("Usage: ft_archive_creation.py <file>")
         return
 
     recover_text(sys.argv[1])
